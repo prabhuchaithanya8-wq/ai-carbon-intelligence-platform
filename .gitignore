@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+.venv*/
+venv/
+ENV/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Environment & Secrets (keep .env.example)
+backend/.env
+frontend/.env
+.env
+.env.*
+!.env.example
+!backend/.env.example
+
+# Local SQLite database & user uploads
+backend/carbon.db
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/
+
+# Large datasets (>100 MB GitHub file size limit)
+datasets/electricity_cleaned.csv
+datasets/household_power_consumption.txt
+
+# Nested duplicate folder
+Ai_Enabled_Personal_Institutional_Carbon_Intelligence_Platform/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

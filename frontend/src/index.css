@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { transition-property: background-color, border-color, color, fill, stroke; transition-duration: 200ms; }
+body { @apply bg-white text-pine-900 antialiased; }
+.dark body { @apply bg-[#0b0f0e] text-pine-100; }
+
+::selection { background: rgba(34, 197, 94, 0.28); }
+
+/* ---------- native dropdown options: theme colors, never grey ---------- */
+select option { background-color: #ffffff; color: #0e2417; }
+.dark select option { background-color: #121715; color: #f1f5f9; }
+
+/* ---------- native controls (calendar picker, number spinners, select arrow) ---------- */
+input, select { color-scheme: light; }
+.dark input, .dark select { color-scheme: dark; }
+input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.7; transition: opacity 0.2s, transform 0.2s; }
+input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; transform: scale(1.1); }
+
+/* ---------- premium scrollbar ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #86efac, #16a34a); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+.dark ::-webkit-scrollbar-thumb { border-color: #0b0f0e; }
+
+.card-enter { animation: cardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(0.99); } to { opacity: 1; transform: none; } }
+.fade-in { animation: fadeIn 0.4s ease both; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- scroll reveal ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
+.reveal-visible { opacity: 1; transform: none; }
+
+/* ---------- floating ---------- */
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.animate-floaty { animation: floaty 5s ease-in-out infinite; }
+@keyframes floaty-slow { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
+.animate-floaty-slow { animation: floaty-slow 7s ease-in-out infinite; }
+
+/* ---------- ambient blobs ---------- */
+@keyframes blob { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(24px, -28px) scale(1.08); } 66% { transform: translate(-18px, 14px) scale(0.94); } }
+.animate-blob { animation: blob 12s ease-in-out infinite; }
+
+/* ---------- marquee ---------- */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 30s linear infinite; }
+.animate-marquee:hover { animation-play-state: paused; }
+
+/* ---------- leaflet map theming ---------- */
+.leaflet-container { font-family: inherit; }
+.dark .leaflet-container { background: #0b0f0e; }
+.dark .leaflet-tile-pane { filter: brightness(0.82) saturate(0.85); }
+.dark .leaflet-popup-content-wrapper, .dark .leaflet-popup-tip { background: #121715; color: #f1f5f9; }
+.dark .leaflet-bar a { background: #121715; color: #f1f5f9; border-color: rgba(255,255,255,0.1); }
+
+/* ---------- light-mode dotted texture for hero sections ---------- */
+.dot-grid-light { background-image: radial-gradient(rgba(22, 163, 74, 0.22) 1.3px, transparent 1.3px); background-size: 22px 22px; }
+.dark .dot-grid-light { background-image: radial-gradient(rgba(74, 222, 128, 0.14) 1.3px, transparent 1.3px); }
+.text-gradient { @apply bg-gradient-to-r from-brand-600 via-brand-500 to-emerald-400 bg-clip-text text-transparent; }
+
+/* ---------- hover lift cards ---------- */
+.hover-lift { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s, border-color 0.3s; }
+.hover-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 44px -14px rgba(22, 163, 74, 0.35); border-color: rgba(34, 197, 94, 0.45); }
+
+/* ---------- shine sweep for primary buttons ---------- */
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after { content: ''; position: absolute; top: 0; left: -70%; width: 45%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent); transform: skewX(-20deg); transition: left 0.6s ease; pointer-events: none; }
+.btn-shine:hover::after { left: 135%; }
+
+/* ---------- animated gradient border ---------- */
+@keyframes border-pan { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.gradient-ring { background: linear-gradient(120deg, #16a34a, #34d399, #a7f3d0, #16a34a); background-size: 300% 300%; animation: border-pan 6s ease infinite; }
+
+/* ---------- soft pulse dot ---------- */
+@keyframes ping-soft { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.4); opacity: 0; } }
+.ping-dot::before { content: ''; position: absolute; inset: 0; border-radius: 9999px; background: #22c55e; animation: ping-soft 1.8s ease-out infinite; }
+
+/* ---------- link underline sweep ---------- */
+.link-sweep { position: relative; }
+.link-sweep::after { content: ''; position: absolute; left: 0; bottom: -3px; height: 2px; width: 0; border-radius: 2px; background: linear-gradient(90deg, #16a34a, #34d399); transition: width 0.3s ease; }
+.link-sweep:hover::after, .link-sweep.active::after { width: 100%; }

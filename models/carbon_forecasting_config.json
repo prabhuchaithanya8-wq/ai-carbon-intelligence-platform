@@ -1,0 +1,35 @@
+{
+    "model_type": "HistGradientBoostingRegressor",
+    "target": "total_electricity",
+    "aggregation": "daily_total_institutional_electricity",
+    "meter_count": 1578,
+    "features": [
+        "day",
+        "day_of_week",
+        "day_of_year",
+        "month",
+        "quarter",
+        "year",
+        "is_weekend",
+        "month_sin",
+        "month_cos",
+        "dow_sin",
+        "dow_cos",
+        "lag_1",
+        "lag_7",
+        "lag_14",
+        "lag_30",
+        "rolling_7_mean",
+        "rolling_14_mean",
+        "rolling_30_mean",
+        "rolling_7_std"
+    ],
+    "train_samples": 560,
+    "test_samples": 141,
+    "metrics": {
+        "MAE": 121089.65968671282,
+        "RMSE": 166042.97241881193,
+        "R2": 0.8336911335169614,
+        "MAPE": 2.541770653111778
+    }
+}
